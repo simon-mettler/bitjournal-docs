@@ -19,6 +19,8 @@ Each added signal appears as a chip in the draft bar. Add as many signals as you
 
 - Tap a chip to change its value (not available for tallies), or use its ✕ to remove it.
 - Set the **date** and **time**. By default it is when you started the draft, so you can also log things that happened earlier.
+- Tap the pin button to add a [location](./locations.md).
+- Tap the pencil button to add a note: plain text with line breaks, up to 2000 characters. A dot on the button shows that the draft has a note. To remove it, delete the text. Notes show on the event in the [Journal](./journal.md).
 - **Cancel** discards the draft. **Save Entry** saves it and needs at least one signal.
 
 ## Editing an existing event

@@ -15,6 +15,10 @@ Backups are your responsibility. bitjournal does not make them for you. Make the
 
 Nothing else needs backing up: the app container holds no data.
 
+## Moving between instances
+
+To move a single account (for example from the hosted version to a self-hosted version), use [export and import](../usage/export-import.md) in the app.
+
 ## Back up the database
 
 Run from the directory containing `docker-compose.yml`:

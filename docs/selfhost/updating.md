@@ -52,3 +52,13 @@ The compose file pins PostgreSQL to major version 18. Do not change the `postgre
 - Update the host's operating system regularly, and enable automatic security updates if you can.
 - Update Docker and your reverse proxy.
 - Rebuild or pull images regularly so base-image fixes reach you.
+
+## Routine maintenance
+
+bitjournal blacklists a refresh token every time it is rotated or a user logs out. Expired entries are not removed automatically, so the blacklist tables slowly grow. Prune them now and then, for example daily with cron:
+
+```cron
+30 3 * * * cd /srv/bitjournal && docker compose exec -T app python manage.py flushexpiredtokens
+```
+
+Adjust the path to wherever your `docker-compose.yml` lives. You can also run the command by hand at any time. It only deletes tokens that have already expired, so it is safe to run whenever you like.

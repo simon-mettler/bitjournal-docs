@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # Signals
 
-Open **Manage signals** to see all your signals. You can search them by name.
+Open **Signals** in the menu to see all your signals. You can search them by name.
 
 ## Creating a signal
 
@@ -12,8 +12,8 @@ Choose to add a signal and fill in the form:
 
 - **Name**: what you call it.
 - **Signal type**: see below.
-- **Summary method**: _Total_ or _Average_. It decides how the data is combined in widgets and statistics. See [Summary method](#summary-method).
-- **Average weighting**: _Every event_ or _Every day_. It decides how averages treat days with several events. See [Average weighting](#average-weighting).
+- **Summary method**: _Total_ or _Average_. It says how several entries on one day are combined, and preselects the calculation in widgets and statistics. Tallies are always totalled. See [Summary method](#summary-method).
+- **Days without entries**: _Leave out_ or _Count as 0_, for signals summarised by _Average_. See [Days without entries](#days-without-entries).
 - An **icon** and a **color**, so the signal is easy to recognise on boards and in charts.
 
 You can also create a signal directly from a board while you are editing it. It is added to that board automatically.
@@ -35,21 +35,34 @@ A signal's type **cannot be changed** after it is created. If you picked the wro
 
 ## Summary method
 
-The summary method decides how the data of a signal is combined when bitjournal shows a single number for a day, a week or a whole period.
+The summary method says how several entries of a signal on **one day** are combined.
 
-- **Total** adds the data up. Use it for things you count or accumulate: a tally, minutes of running, glasses of water. Two coffees and a third later the same day make a total of 3.
-- **Average** takes the mean of the data. Use it for things you rate or measure: mood, weight, resting heart rate. Adding up a mood of 4 and a mood of 2 makes no sense, but their average of 3 does.
+- **Total** adds them up. Use it for things you count or accumulate: a tally, minutes of running, glasses of water. Two coffees and a third later the same day make a total of 3.
+- **Average** takes their mean. Use it for things you rate or measure: mood, weight, resting heart rate. A mood of 4 and a mood of 2 make a day of 3.
 
-A day without data counts as 0 for a total, since nothing happened. For an average it counts as _no value_: it is left out instead of being treated as 0, so a day you did not rate your mood doesn't pull your average down.
+A tally is always summarised by _Total_: every entry counts as 1, so its average would always be 1.
 
-## Average weighting
+### Default calculation
 
-If you log a signal more than once a day, averages over several days can be weighted in two ways. Take a mood from 1 to 5: on Monday you log a 5, on Tuesday you log a 1, a 2, a 2 and a 3.
+Widgets and statistics let you choose a [calculation](./statistics.md#calculations): _Total_, _Daily average_ or _Average per entry_. The summary method never limits this choice, it only preselects it:
 
-- **Every event** (the default) takes one mean over all events: (5 + 1 + 2 + 2 + 3) / 5 = **2.6**. Each event counts the same, so Tuesday weighs more because you logged more.
-- **Every day** first averages each day and then averages the days: Monday averages 5 and Tuesday averages 2, so (5 + 2) / 2 = **3.5**. Each day counts the same, however often you logged.
+| Summary method | Preselected calculation |
+| -------------- | ----------------------- |
+| Total          | Total                   |
+| Average        | Daily average           |
 
-For mood, _Every day_ usually answers the question "how was my week?" better, because it does not matter how often you happened to log. _Every event_ suits things where each event is a separate measurement.
+Only tallies have no _Average per entry_.
+
+## Days without entries
+
+Sometimes not logging an _Average_ signal means "none". If you only rate sadness when you feel sad, ratings of 3 and 4 in a week give a daily average of 3.5: how sad you were when you were sad. Set **Days without entries** to _Count as 0_ to get (3 + 4) / 7 = 1 instead: how sad you were across the week. Several entries on one day are still averaged first.
+
+The setting is offered for all _Average_ signals. For a range, a **minimum of 0** makes sense when you use it, so that 0 is part of your scale, but it isn't required. The setting only affects [daily averages](./statistics.md#daily-average); totals and averages per entry don't change.
+
+:::caution
+
+- bitjournal can't tell "none" from "I forgot to log it": both count as 0. If you need that difference, leave this off and log a 0 yourself.
+  :::
 
 :::tip
 The exact calculations, including weeks, the average line, weekdays and the heatmap, are explained in [Statistics in detail](./statistics.md).
@@ -57,7 +70,7 @@ The exact calculations, including weeks, the average line, weekdays and the heat
 
 ## Editing and deleting
 
-Open a signal from Manage signals, or choose **Edit signal** from the menu on its card on the Log screen, to change its name, icon, color or settings.
+Open a signal from the Signals list, or choose **Edit signal** from the menu on its card on the Log screen, to change its name, icon, color or settings.
 
 :::caution
 **Deleting a signal cannot be undone!**

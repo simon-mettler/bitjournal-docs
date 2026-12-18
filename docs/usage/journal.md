@@ -4,7 +4,7 @@ sidebar_position: 6
 
 # Journal
 
-The **Journal** is a timeline of everything you have logged. Events are grouped by day, newest first. Each card shows the time and a chip for every signal with its value.
+The **Journal** is a timeline of everything you have logged. Events are grouped by day, newest first. Each card shows the time, the [location](./locations.md) if there is one, and a chip for every signal with its value. Press a chip to open the [stats page](./signal-stats.md) of that signal.
 
 The menu on a card lets you **Edit event** or **Delete event**. Deleting asks for confirmation and cannot be undone.
 

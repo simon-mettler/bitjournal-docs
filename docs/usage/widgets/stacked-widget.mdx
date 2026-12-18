@@ -1,0 +1,59 @@
+---
+sidebar_position: 3
+---
+
+import Screenshot from '@site/src/components/Screenshot';
+
+# Stacked widget
+
+Adds up the totals of two to five signals in one bar chart. Every bar is split into the parts of the signals, for example the minutes you spent on different sports.
+
+<Screenshot
+  light="/img/widgets/widget_stacked_light.png"
+  dark="/img/widgets/widget_stacked_dark.png"
+  alt="A stacked widget"
+/>
+
+## Settings
+
+| Setting | Description |
+| --- | --- |
+| **Signals** | Two to five signals. The first is at the bottom of every bar. Use the arrows to change the order. |
+| **Title** | The heading shown on the widget. By default the names of the signals. |
+| **Average line** | *Show* or *Hide* a dashed line with the moving average of the height of the bars. |
+| **Timeframe** | The period the chart covers. A single day can't be stacked over time. |
+
+## Totals
+
+Every part of a bar is the [total](../statistics.md#total) of one signal: all its entries of a day, or of a week in long periods, added up. There is no other calculation to choose.
+
+This also applies to signals with the [summary method](../signals.md#summary-method) _Average_. Their entries are added up as well, so a rating logged three times counts three times. To see how such a signal develops on average, use a [timeseries widget](./timeseries-widget.mdx).
+
+## Which signals can be stacked
+
+Tallies, ranges and values are all numbers and can be mixed, whatever their unit and summary method. Durations are time and only stack with durations.
+
+Every part is shown with its own unit. The sum only has a unit if all parts share it.
+
+:::caution
+bitjournal doesn't check whether a sum means anything: adding unrelated numbers, like kilometres and a mood rating, gives a total without a real meaning.
+:::
+
+## Usage
+
+Use a stacked widget to see what a total is made of: how much time training took in total and how it was split, or how many drinks you had and of which kind. It works best for amounts in one unit.
+
+## Details
+
+### The average line
+
+The dashed line is the [moving average](../statistics.md#average-line) of the **height** of the bars. It is calculated from all entries together.
+
+
+### Negative values
+
+Values below 0 are drawn below the axis, not subtracted from the bar. The tooltip shows the net total.
+
+### When signals change
+
+If you delete a signal, it leaves the stack. The widget stays as long as it has a signal, and is removed with the last one.

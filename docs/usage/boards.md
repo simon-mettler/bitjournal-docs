@@ -24,5 +24,5 @@ In edit mode you can:
 
 Outside of edit mode, each card has a menu with:
 
-- **View stats**: opens the statistics of the signal.
+- **View stats**: opens the [stats page](./signal-stats.md) of the signal.
 - **Edit signal**: opens the signal's settings.

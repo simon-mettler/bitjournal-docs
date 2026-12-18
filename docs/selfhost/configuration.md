@@ -39,7 +39,25 @@ docker compose up -d
 | Variable               | Default | Description                                                                                      |
 | ---------------------- | ------- | ------------------------------------------------------------------------------------------------ |
 | `REGISTRATION_ENABLED` | `true`  | Set to `false` to close sign-ups. See [Users and registration](./users.md#closing-registration). |
-| `INSTANCE_NOTICE`      | empty   | Optional message for your users, available from `GET /api/config/`.                              |
+
+## Locations
+
+Events can get a location, picked on a map or found by searching for a place. It works out of the box, using free OpenStreetMap based services. Two outside services are involved:
+
+- **Place search and address lookup** go through your bitjournal server to a [Photon](https://github.com/komoot/photon) geocoder. The browser never contacts it, so your users' IP addresses are not shared, and the server caches results and limits requests per user. What is sent is the search text, or the coordinates being looked up, without any account details.
+- **The map** is loaded by the browser directly from the map provider, which therefore sees the visitor's IP address and the area being viewed.
+
+| Variable              | Default                                        | Description                                                                                                                                                                                                                                                                 |
+| --------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `LOCATION_ENABLED`    | `true`                                         | Set to `false` to switch locations off completely: the location button disappears and nothing is sent to the services above.                                                                                                                                                |
+| `GEOCODER_URL`        | `https://photon.komoot.io`                     | Base URL of a Photon compatible geocoder. Empty turns the place search off, picking a point on the map still works.                                                                                                                                                         |
+| `GEOCODER_USER_AGENT` | `bitjournal`                                   | Identifies your instance to the geocoder. Add a contact if you run a larger instance, e.g. `bitjournal (admin@example.com)`.                                                                                                                                                |
+| `MAP_STYLE_URL`       | `https://tiles.openfreemap.org/styles/liberty` | URL of a [MapLibre style](https://maplibre.org/maplibre-style-spec/) (vector tiles). Empty hides the map, search and saved places still work.                                                                                                                               |
+| `MAP_STYLE_URL_DARK`  | `https://tiles.openfreemap.org/styles/fiord`   | Style of the map in dark theme. If you change `MAP_STYLE_URL`, the default is empty. Empty uses `MAP_STYLE_URL` in dark theme too. If the dark style shows no stops or places, they are taken from `MAP_STYLE_URL`, as long as both styles use the same map data and icons. |
+
+:::note
+The public services are free and have no key, but they are provided as-is. The public Photon server asks for reasonable use and may throttle or block heavy traffic, and the default map provider may change or stop.
+:::
 
 ## Email
 

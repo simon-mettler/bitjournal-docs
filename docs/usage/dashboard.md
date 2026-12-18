@@ -10,10 +10,11 @@ Press the pencil icon to edit. In edit mode you can add, reorder, edit and remov
 
 ## Widgets
 
-Use the **Add widget** tile in edit mode to add one, and **Edit widget** on a widget's menu to change it. There are two types:
+Use the **Add widget** tile in edit mode to add one. It opens a gallery: pick a widget, then fill in its settings. To change a widget, use **Edit widget** on its menu. Its type stays the same; to switch, add a new widget. There are three types:
 
 - [Value widget](./widgets/value-widget.mdx): a single number.
 - [Timeseries widget](./widgets/timeseries-widget.mdx): a bar or line chart.
+- [Stacked widget](./widgets/stacked-widget.mdx): several signals added up in one bar chart.
 
 :::info
 **More widgets are coming soon!**
