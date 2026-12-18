@@ -12,14 +12,14 @@ Choose **Week**, **Month**, **Quarter** or **Year** at the top, and step back an
 
 ## Widgets
 
-| Widget | What it shows |
-| --- | --- |
-| **Total** | The [total](./statistics.md#total) of the period |
-| **Daily average** | The [daily average](./statistics.md#daily-average) of the period |
-| **Avg per entry** | The [average per entry](./statistics.md#average-per-entry). Not for tallies. |
-| **Over time** | A bar or line chart with an [average line](./statistics.md#average-line) |
-| **By day of week** | The period pooled by [weekday](./statistics.md#day-of-week) |
-| **By day & hour** | A [heatmap](./statistics.md#time-of-day-heatmap) of when you log the signal |
+| Widget             | What it shows                                                                |
+| ------------------ | ---------------------------------------------------------------------------- |
+| **Total**          | The [total](./statistics.md#total) of the period                             |
+| **Daily average**  | The [daily average](./statistics.md#daily-average) of the period             |
+| **Avg per entry**  | The [average per entry](./statistics.md#average-per-entry). Not for tallies. |
+| **Over time**      | A bar or line chart with an [average line](./statistics.md#average-line)     |
+| **By day of week** | The period pooled by [weekday](./statistics.md#day-of-week)                  |
+| **By day & hour**  | A [heatmap](./statistics.md#time-of-day-heatmap) of when you log the signal  |
 
 The **Charts show** switch sets the [calculation](./statistics.md#calculations) of the three charts. The signal's [summary method](./signals.md#summary-method) preselects it.
 

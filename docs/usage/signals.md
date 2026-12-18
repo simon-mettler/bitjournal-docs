@@ -2,6 +2,8 @@
 sidebar_position: 3
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 # Signals
 
 Open **Signals** in the menu to see all your signals. You can search them by name.
@@ -17,6 +19,13 @@ Choose to add a signal and fill in the form:
 - An **icon** and a **color**, so the signal is easy to recognise on boards and in charts.
 
 You can also create a signal directly from a board while you are editing it. It is added to that board automatically.
+
+<Screenshot
+  light="/img/usage/signal-form_light.png"
+  dark="/img/usage/signal-form_dark.png"
+  alt="The form for a new range signal"
+  height={560}
+/>
 
 ## Signal types
 

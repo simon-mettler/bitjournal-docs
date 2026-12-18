@@ -2,9 +2,18 @@
 sidebar_position: 7
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 # Dashboard
 
 The **Dashboard** is made of widgets that you arrange yourself.
+
+<Screenshot
+  light="/img/screenshots/dashboard_light.png"
+  dark="/img/screenshots/dashboard_dark.png"
+  alt="The dashboard with widgets"
+  height={560}
+/>
 
 Press the pencil icon to edit. In edit mode you can add, reorder, edit and remove widgets.
 
